@@ -1,0 +1,417 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900;
+  }
+}
+
+@layer components {
+  /* Layout */
+  .main-content {
+    @apply pt-16 min-h-screen;
+  }
+
+  .page-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg font-medium text-sm transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply bg-slate-100 text-slate-900 hover:bg-slate-200 border border-slate-300;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+  }
+
+  .btn-success {
+    @apply bg-green-600 text-white hover:bg-green-700;
+  }
+
+  .btn-outline {
+    @apply bg-transparent text-primary-600 border border-primary-600 hover:bg-primary-50;
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-lg shadow-sm border border-slate-200 p-6;
+  }
+
+  .card-header {
+    @apply border-b border-slate-200 pb-4 mb-4;
+  }
+
+  .card-title {
+    @apply text-lg font-semibold text-slate-900;
+  }
+
+  /* Forms */
+  .form-group {
+    @apply mb-4;
+  }
+
+  .form-group label {
+    @apply block text-sm font-medium text-slate-900 mb-2;
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    @apply w-full px-3 py-2 border border-slate-300 rounded-lg text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-0 focus:border-transparent bg-white;
+  }
+
+  .form-group textarea {
+    @apply resize-vertical min-h-32;
+  }
+
+  .form-group .error {
+    @apply text-xs text-red-600 mt-1;
+  }
+
+  .form-group .help-text {
+    @apply text-xs text-slate-500 mt-1;
+  }
+
+  /* Tables */
+  .table-wrapper {
+    @apply overflow-x-auto;
+  }
+
+  table {
+    @apply w-full text-sm;
+  }
+
+  th {
+    @apply bg-slate-50 px-4 py-3 text-left text-xs font-semibold text-slate-700 uppercase tracking-wider border-b border-slate-200;
+  }
+
+  td {
+    @apply px-4 py-3 border-b border-slate-200;
+  }
+
+  tbody tr {
+    @apply hover:bg-slate-50 transition-colors;
+  }
+
+  tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Grids */
+  .grid-2 {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+  }
+
+  .grid-3 {
+    @apply grid grid-cols-1 md:grid-cols-3 gap-6;
+  }
+
+  .grid-4 {
+    @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4;
+  }
+
+  /* Badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-800;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply bg-amber-100 text-amber-800;
+  }
+
+  .badge-danger {
+    @apply bg-red-100 text-red-800;
+  }
+
+  .badge-slate {
+    @apply bg-slate-100 text-slate-800;
+  }
+
+  /* Alerts */
+  .alert {
+    @apply p-4 rounded-lg text-sm font-medium mb-4;
+  }
+
+  .alert-success {
+    @apply bg-green-50 text-green-800 border border-green-200;
+  }
+
+  .alert-error {
+    @apply bg-red-50 text-red-800 border border-red-200;
+  }
+
+  .alert-warning {
+    @apply bg-amber-50 text-amber-800 border border-amber-200;
+  }
+
+  .alert-info {
+    @apply bg-blue-50 text-blue-800 border border-blue-200;
+  }
+
+  /* Modal */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+  }
+
+  .modal {
+    @apply bg-white rounded-lg shadow-lg max-w-md w-full mx-4 p-6;
+  }
+
+  .modal-header {
+    @apply border-b border-slate-200 pb-4 mb-4;
+  }
+
+  .modal-title {
+    @apply text-lg font-semibold text-slate-900;
+  }
+
+  .modal-body {
+    @apply mb-6;
+  }
+
+  .modal-footer {
+    @apply border-t border-slate-200 pt-4 flex gap-3 justify-end;
+  }
+
+  .modal-actions {
+    @apply flex gap-3 justify-end mt-6;
+  }
+
+  /* Empty state */
+  .empty-state {
+    @apply text-center py-16 text-slate-500;
+  }
+
+  .empty-state-icon {
+    @apply text-5xl mb-4;
+  }
+
+  .empty-state-title {
+    @apply text-lg font-semibold text-slate-900 mb-2;
+  }
+
+  .empty-state-text {
+    @apply text-sm;
+  }
+
+  /* Toast */
+  .toast-container {
+    @apply fixed bottom-6 right-6 z-50 flex flex-col gap-2;
+  }
+
+  .toast {
+    @apply px-4 py-3 rounded-lg shadow-lg font-medium text-sm min-w-64 animate-slide-in;
+  }
+
+  .toast-success {
+    @apply bg-green-600 text-white;
+  }
+
+  .toast-error {
+    @apply bg-red-600 text-white;
+  }
+
+  .toast-info {
+    @apply bg-primary-600 text-white;
+  }
+
+  /* Spinner */
+  .spinner-container {
+    @apply flex justify-center items-center p-12;
+  }
+
+  .spinner {
+    @apply w-9 h-9 border-4 border-slate-200 border-t-primary-600 rounded-full animate-spin;
+  }
+
+  /* Article cards */
+  .articles-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
+  }
+
+  /* Sidebar */
+  .layout-with-sidebar {
+    @apply grid grid-cols-1 lg:grid-cols-4 gap-6 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8;
+  }
+
+  .sidebar {
+    @apply lg:col-span-1 flex flex-col gap-6;
+  }
+
+  .sidebar-section {
+    @apply bg-white rounded-lg shadow-sm border border-slate-200 p-4;
+  }
+
+  .sidebar-title {
+    @apply text-xs font-bold uppercase tracking-wider text-slate-700 mb-3;
+  }
+
+  /* Stars */
+  .stars {
+    @apply flex gap-1;
+  }
+
+  .star {
+    @apply cursor-pointer text-slate-300 transition-colors hover:text-amber-400;
+  }
+
+  .star.filled {
+    @apply text-amber-400;
+  }
+
+  /* Pagination */
+  .pagination {
+    @apply flex items-center justify-center gap-2 py-4;
+  }
+
+  .page-btn {
+    @apply px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-medium text-slate-900 cursor-pointer transition-all hover:bg-slate-100 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .page-btn.active {
+    @apply bg-primary-600 text-white border-primary-600;
+  }
+
+  /* Search bar */
+  .search-bar {
+    @apply relative;
+  }
+
+  .search-bar input {
+    @apply w-full pl-10 pr-4 py-2 border border-slate-300 rounded-full text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent bg-white;
+  }
+
+  .search-icon {
+    @apply absolute left-3 top-2.5 text-slate-400;
+  }
+
+  /* File upload */
+  .file-upload-area {
+    @apply border-2 border-dashed border-slate-300 rounded-lg p-8 text-center cursor-pointer transition-all hover:border-primary-500 hover:bg-primary-50;
+  }
+
+  .file-upload-area.drag-over {
+    @apply border-primary-500 bg-primary-50;
+  }
+
+  .file-list {
+    @apply mt-3 space-y-2;
+  }
+
+  .file-item {
+    @apply flex items-center justify-between p-2 bg-slate-100 rounded-lg text-sm;
+  }
+
+  /* Article content */
+  .article-content {
+    @apply prose prose-sm max-w-none;
+  }
+
+  .article-content h1 {
+    @apply text-2xl font-bold text-slate-900 mt-6 mb-3;
+  }
+
+  .article-content h2 {
+    @apply text-xl font-bold text-slate-900 mt-5 mb-2;
+  }
+
+  .article-content h3 {
+    @apply text-lg font-bold text-slate-900 mt-4 mb-2;
+  }
+
+  .article-content p {
+    @apply text-slate-700 leading-relaxed mb-3;
+  }
+
+  .article-content ul,
+  .article-content ol {
+    @apply my-3 pl-6;
+  }
+
+  .article-content li {
+    @apply mb-2 text-slate-700;
+  }
+
+  .article-content code {
+    @apply bg-slate-100 px-2 py-1 rounded text-sm font-mono text-slate-700;
+  }
+
+  .article-content table {
+    @apply w-full border-collapse my-4;
+  }
+
+  .article-content td,
+  .article-content th {
+    @apply border border-slate-300 px-3 py-2;
+  }
+}
+
+/* Animations */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@layer utilities {
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+}
+
+/* Utility helpers */
+.text-muted {
+  @apply text-slate-600;
+}
+
+.text-sm {
+  @apply text-sm;
+}
+
+.line-clamp-1 {
+  @apply line-clamp-1;
+}
+
+.line-clamp-2 {
+  @apply line-clamp-2;
+}
+
+.line-clamp-3 {
+  @apply line-clamp-3;
+}
